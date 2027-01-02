@@ -43,6 +43,15 @@ pipeline {
                 sh 'find . -type f -path "*/target/*.jar"'
             }
         }
+        
+        stage('Archive Artifacts') {
+    steps {
+        archiveArtifacts(
+            artifacts: 'Amazon-Web/target/*.war',
+            fingerprint: true
+        )
+    }
+}
 
         stage('Deploy Preview') {
             when {
