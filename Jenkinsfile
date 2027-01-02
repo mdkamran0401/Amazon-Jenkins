@@ -1,34 +1,17 @@
+@Library('Jenkins-Shared-Lib') _
+
 pipeline {
-    agent any
+    agent { label 'agent1' }
 
-    stages {
-        stage('Compile') {
-            steps {
-                sh '#!/bin/bash\nmvn compile'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                sh '#!/bin/bash\nmvn clean install'
-            }
-        }
+    tools {
+        maven 'Maven3'
     }
 
-    post {
-        success {
-            emailext(
-                to: 'kamran.abc.reports@gmail.com',
-                subject: "Jenkins Pipeline - ${env.JOB_NAME} - SUCCESS",
-                body: "Your Jenkins Pipeline is successful"
-            )
-        }
-        failure {
-            emailext(
-                to: 'kamran.abc.reports@gmail.com',
-                subject: "Jenkins Pipeline - ${env.JOB_NAME} - FAILURE",
-                body: "Your Jenkins Pipeline has failed"
-            )
+    stages {
+        stage('Maven Build') {
+            steps {
+                mavenBuild()
+            }
         }
     }
 }
